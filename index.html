@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    
+    <!-- PWA Essential Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="BOSCUrity">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0a1929">
+    <meta name="description" content="Safe browsing protection for students - blocks malware and phishing">
+    
+    <!-- Link to Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- iOS Icons -->
+    <link rel="apple-touch-icon" href="icons/icon152.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="icons/icon152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/icon192.png">
+    <link rel="apple-touch-icon" sizes="167x167" href="icons/icon152.png">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <title>BOSCUrity - Safe Browsing</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0a1929 0%, #1a2a3a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 440px;
+            width: 100%;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        h1 {
+            color: #0a1929;
+            font-size: 36px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        
+        .subtitle {
+            color: #4a5568;
+            font-size: 16px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+        
+        .feature-list {
+            text-align: left;
+            margin: 30px 0;
+            padding: 0 10px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            color: #2d3748;
+            font-size: 15px;
+        }
+        
+        .feature-icon {
+            width: 28px;
+            height: 28px;
+            background: #0a1929;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 16px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: #0a1929;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #1a3a5a;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(10, 25, 41, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #f0f4f8;
+            color: #2d3748;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .btn-secondary:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+        }
+        
+        .install-instructions {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 16px;
+            font-size: 14px;
+            color: #2d3748;
+            display: none;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .install-instructions.show {
+            display: block;
+        }
+        
+        .install-step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 15px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+        }
+        
+        .step-number {
+            width: 24px;
+            height: 24px;
+            background: #0a1929;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .device-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+        
+        .badge-iphone {
+            background: #000;
+            color: white;
+        }
+        
+        .badge-android {
+            background: #3ddc84;
+            color: #000;
+        }
+        
+        .footer {
+            margin-top: 20px;
+            color: #a0aec0;
+            font-size: 12px;
+        }
+        
+        /* Tablet adjustments */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 600px;
+            }
+            
+            .button-group {
+                flex-direction: row;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="logo">🛡️</div>
+            <h1>BOSCUrity</h1>
+            <div class="subtitle">Safe browsing protection for students</div>
+            
+            <div class="feature-list">
+                <div class="feature-item">
+                    <span class="feature-icon">✓</span>
+                    <span>Blocks malware and phishing sites</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">✓</span>
+                    <span>Age-appropriate explanations for K-12</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">✓</span>
+                    <span>Daily safety tips for students</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">✓</span>
+                    <span>Password strength checker</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">✓</span>
+                    <span>Works on all devices - no installation needed</span>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="window.location.href='dashboard.html'">
+                    Open BOSCUrity
+                </button>
+                <button class="btn btn-secondary" onclick="toggleInstallInstructions()">
+                    📱 Install on Phone
+                </button>
+            </div>
+            
+            <div class="install-instructions" id="installInstructions">
+                <h3 style="margin-bottom: 15px; color: #0a1929;">Install on Your Device</h3>
+                
+                <div class="install-step">
+                    <span class="step-number">1</span>
+                    <span>Tap the share button</span>
+                </div>
+                
+                <div style="text-align: center; margin: 10px 0;">
+                    <span class="device-badge badge-iphone">iPhone</span>
+                    <span style="font-size: 24px;">📤</span>
+                    <span class="device-badge badge-android">Android</span>
+                    <span style="font-size: 24px;">⋮</span>
+                </div>
+                
+                <div class="install-step">
+                    <span class="step-number">2</span>
+                    <span>Scroll down and tap "Add to Home Screen"</span>
+                </div>
+                
+                <div class="install-step">
+                    <span class="step-number">3</span>
+                    <span>Tap "Add" in the top right corner</span>
+                </div>
+                
+                <p style="margin-top: 20px; font-size: 13px; color: #718096;">
+                    BOSCUrity will appear on your home screen like a regular app!
+                </p>
+            </div>
+            
+            <div class="footer">
+                Works on iPhone, iPad, Android, and tablets
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function toggleInstallInstructions() {
+            const instructions = document.getElementById('installInstructions');
+            instructions.classList.toggle('show');
+        }
+        
+        // Register Service Worker for PWA functionality
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registered successfully');
+                    })
+                    .catch(error => {
+                        console.log('ServiceWorker registration failed:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0a1929">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <title>BOSCUrity - Dashboard</title>
+    
+    <style>
+        /* Your existing popup.html styles with modifications for full screen */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: white;
+            min-height: 100vh;
+            padding: 20px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        body.night-mode {
+            background: #0a1929;
+        }
+        
+        body.night-mode,
+        body.night-mode * {
+            color: #e0e0e0;
+        }
+        
+        /* Fix for dropdown options */
+        body.night-mode select {
+            color: #e0e0e0;
+            background: #1e3a5f;
+            border-color: #2e4a6f;
+        }
+        
+        body.night-mode select option {
+            color: #000000 !important;
+            background: #ffffff !important;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #0a1929;
+            padding-bottom: 15px;
+        }
+        
+        .night-mode .header {
+            border-bottom-color: #4a6a8a;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo span {
+            font-size: 32px;
+        }
+        
+        .logo h1 {
+            font-size: 28px;
+            background: linear-gradient(135deg, #0a1929 0%, #1a3a5a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        
+        .night-mode .logo h1 {
+            background: linear-gradient(135deg, #fff 0%, #aaccff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Theme toggle button */
+        .theme-toggle {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #0a1929, #1a3a5a);
+            color: #ffd700;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .theme-toggle:hover {
+            transform: scale(1.1) rotate(180deg);
+        }
+        
+        .night-mode .theme-toggle {
+            background: linear-gradient(135deg, #4a6a8a, #2a4a6a);
+            border: 2px solid #ffd700;
+            box-shadow: 0 0 15px rgba(255,215,0,0.3);
+        }
+        
+        /* URL Input Bar - NEW for PWA version */
+        .url-bar {
+            background: #f0f4f8;
+            border-radius: 12px;
+            padding: 10px 15px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .url-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 14px;
+            padding: 8px;
+        }
+        
+        .url-input:focus {
+            outline: none;
+        }
+        
+        .scan-button {
+            background: #0a1929;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .status-card {
+            background: linear-gradient(135deg, #0a1929 0%, #1a2a3a 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .status-card.safe {
+            background: linear-gradient(135deg, #0a3a1a 0%, #1a4a2a 100%);
+        }
+        
+        .status-card.warning {
+            background: linear-gradient(135deg, #8a2a0a 0%, #aa3a1a 100%);
+        }
+        
+        .status-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        
+        .status-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .threats-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .threat-item {
+            background: #f5f5f5;
+            border-left: 4px solid #ff4757;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .night-mode .threat-item {
+            background: #1a2a3a;
+        }
+        
+        .threat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .threat-type {
+            font-weight: 700;
+            color: #ff4757;
+            text-transform: uppercase;
+        }
+        
+        .why-button {
+            background: #0a1929;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .explanation-box {
+            background: white;
+            border: 1px solid #0a1929;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 10px;
+            font-size: 13px;
+            line-height: 1.6;
+            display: none;
+        }
+        
+        .explanation-box.show {
+            display: block;
+        }
+        
+        .night-mode .explanation-box {
+            background: #1e2e3e;
+            border-color: #4a6a8a;
+        }
+        
+        .settings-panel {
+            background: #f0f4f8;
+            border-radius: 15px;
+            padding: 20px;
+        }
+        
+        .night-mode .settings-panel {
+            background: #1a2a3a;
+        }
+        
+        .setting-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .setting-item label {
+            flex: 1;
+            font-weight: 500;
+        }
+        
+        select {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #0a1929;
+            font-family: 'Inter', sans-serif;
+            width: 200px;
+        }
+        
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        .quick-actions button {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #0a1929;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .quick-actions button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .student-tips {
+            background: #fff3cd;
+            border-left: 4px solid #ffa500;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+        
+        .stats-box {
+            background: rgba(10, 25, 41, 0.05);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        /* Mobile-specific adjustments */
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+            
+            .header {
+                flex-direction: row;
+                align-items: center;
+            }
+            
+            .logo h1 {
+                font-size: 22px;
+            }
+            
+            .url-bar {
+                flex-direction: column;
+            }
+            
+            .scan-button {
+                width: 100%;
+            }
+            
+            .setting-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+            
+            select {
+                width: 100%;
+            }
+            
+            .quick-actions {
+                flex-direction: column;
+            }
+            
+            .quick-actions button {
+                width: 100%;
+            }
+        }
+        
+        /* Tablet adjustments */
+        @media (min-width: 481px) and (max-width: 768px) {
+            .container {
+                max-width: 500px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <div class="header">
+            <div class="logo">
+                <span>🛡️</span>
+                <h1>BOSCUrity</h1>
+            </div>
+            <button class="theme-toggle" id="nightModeToggle">🌙</button>
+        </div>
+        
+        <!-- URL Input Bar (NEW for PWA) -->
+        <div class="url-bar">
+            <input type="text" class="url-input" id="urlInput" placeholder="Enter URL to scan (e.g., https://example.com)">
+            <button class="scan-button" id="scanUrlBtn">Scan URL</button>
+        </div>
+        
+        <div id="statusCard" class="status-card">
+            <div class="status-icon">🔍</div>
+            <div class="status-title">Ready to Scan</div>
+            <div class="url-display">Enter a URL above to check for threats</div>
+        </div>
+        
+        <div class="threats-list" id="threatsList"></div>
+        
+        <div class="settings-panel">
+            <h3 style="margin-bottom: 15px;">⚙️ Settings</h3>
+            
+            <div class="setting-item">
+                <label>Grade Level:</label>
+                <select id="gradeLevel">
+                    <option value="elementary">Elementary (K-5)</option>
+                    <option value="middle" selected>Middle School (6-8)</option>
+                    <option value="high">High School (9-12)</option>
+                </select>
+            </div>
+            
+            <div class="setting-item">
+                <label>Blocking Level:</label>
+                <select id="blockingLevel">
+                    <option value="low">Low - Warn only</option>
+                    <option value="medium" selected>Medium - Block dangerous</option>
+                    <option value="high">High - Block all suspicious</option>
+                </select>
+            </div>
+            
+            <div class="student-tips" id="dailyTip"></div>
+            
+            <div class="quick-actions">
+                <button id="checkPassword">🔐 Check Password</button>
+                <button id="safeSites">📚 Safe Sites</button>
+                <button id="blockedHistory">🚫 Blocked Sites</button>
+            </div>
+            
+            <div class="stats-box" id="statsBox">
+                <div class="stats-row">
+                    <span class="stats-label">Sites Blocked:</span>
+                    <span id="blockedCount">0</span>
+                </div>
+                <div class="stats-row">
+                    <span class="stats-label">Threats Found:</span>
+                    <span id="threatCount">0</span>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

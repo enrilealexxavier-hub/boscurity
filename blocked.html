@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <title>BOSCUrity - Site Blocked</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a1929 0%, #1a2a3a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .blocked-container {
+            background: white;
+            max-width: 500px;
+            width: 100%;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+            text-align: center;
+        }
+        
+        .shield-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #ff4757;
+            font-size: 32px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .threat-badge {
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            font-size: 16px;
+            text-transform: uppercase;
+        }
+        
+        .threat-badge.malware {
+            background: #ff4757;
+            color: white;
+        }
+        
+        .threat-badge.phishing {
+            background: #ffa502;
+            color: white;
+        }
+        
+        .blocked-url {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 14px;
+            word-break: break-all;
+        }
+        
+        .reason-box {
+            background: #e3f2fd;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .reason-box h3 {
+            color: #0a1929;
+            margin-bottom: 10px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #0a1929;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #1a3a5a;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #666;
+        }
+        
+        .btn-secondary:hover {
+            background: #e5e5e5;
+            transform: translateY(-2px);
+        }
+        
+        .warning-note {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff3cd;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #856404;
+        }
+        
+        @media (max-width: 480px) {
+            .blocked-container {
+                padding: 25px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="blocked-container">
+        <div class="shield-icon">🛡️</div>
+        <h1 id="title">Site Blocked</h1>
+        
+        <div class="threat-badge malware" id="threatBadge">MALWARE DETECTED</div>
+        
+        <p>BOSCUrity has blocked this website to protect you.</p>
+        
+        <div class="blocked-url" id="blockedUrl">Loading...</div>
+        
+        <div class="reason-box" id="reasonBox">
+            <h3>Why was this site blocked?</h3>
+            <p id="reasonText">This website contains harmful content.</p>
+        </div>
+        
+        <div class="button-group">
+            <button class="btn btn-secondary" onclick="goBack()">← Go Back</button>
+            <button class="btn btn-primary" onclick="goHome()">Go to Dashboard</button>
+        </div>
+        
+        <div class="warning-note">
+            ⚠ Only proceed with teacher or parent permission.
+        </div>
+    </div>
+    
+    <script>
+        const blockedUrl = sessionStorage.getItem('blocked-url') || 'Unknown URL';
+        const threat = JSON.parse(sessionStorage.getItem('blocked-threat') || '{}');
+        
+        document.getElementById('blockedUrl').textContent = blockedUrl;
+        
+        if (threat.type) {
+            document.getElementById('threatBadge').textContent = threat.type.toUpperCase() + ' DETECTED';
+            document.getElementById('threatBadge').className = 'threat-badge ' + threat.type;
+            document.getElementById('title').style.color = threat.type === 'malware' ? '#ff4757' : '#ffa502';
+            document.getElementById('reasonText').innerHTML = 
+                `<strong>${threat.reason}</strong><br><br>${threat.details}`;
+        }
+        
+        function goBack() {
+            window.history.back();
+        }
+        
+        function goHome() {
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+</body>
+</html>
